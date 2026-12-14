@@ -2,7 +2,9 @@ name: Mirror to Codeberg
 
 on:
   push:
-    branches: ["**"]
+    branches:
+      - "**"
+      - "!dependabot/**" # Dependabot push events do not receive the mirror secret.
     tags: ["**"]
   workflow_dispatch:
 
